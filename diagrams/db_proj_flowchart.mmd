@@ -1,0 +1,21 @@
+%%{init: {'layout': 'dagre', 'theme': 'neutral', 'flowchart': {'nodeSpacing': 10, 'rankSpacing': 10, 'diagramPadding': 0}}}%%
+flowchart LR
+    Employees["Employees"]
+    Sales["Sales"]
+    Menu_Items["Menu_Items"]
+    Menu_Item_Ingredients["Menu_Item_Ingredients"]
+    Sale_Menu_Items["Sale_Menu_Items"]
+
+    Records{records}
+    Tracked_In_Menu{tracked_in}
+    Includes{includes}
+    Contains{contains}
+
+    Employees ---|1| Records
+    Records ---|0..N| Sales
+    Menu_Items ---|1| Tracked_In_Menu
+    Tracked_In_Menu ---|0..N| Sale_Menu_Items
+    Menu_Items ---|1| Includes
+    Includes ---|0..N| Menu_Item_Ingredients
+    Sales ---|1| Contains
+    Contains ---|0..N| Sale_Menu_Items

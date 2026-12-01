@@ -120,3 +120,38 @@ FreeSimpleGUI is used as the primary GUI package, with PySimpleGUI as a fallback
 | `test_queries.sql` | Contains the five test queries |
 | `run_tests.py` | Executes the five test queries |
 | `interface.py` | Application user interface |
+
+## 6. Mermaid diagrams
+
+We used [Mermaid](https://mermaid.js.org/) to create the database and relationship-set graphs included in the paper associated with this repository. Mermaid is a text-based diagramming language: the graph structure is written in a `.mmd` file, and Mermaid renders that text as a diagram.
+
+### Entity Relationship Diagram
+
+![Entity relationship diagram](./diagrams/er_D.png)
+
+The graph source files are in [`diagrams/`](./diagrams):
+
+| File | Purpose |
+|---|---|
+| `db_proj.mmd` | Entity relationship diagram for the full database |
+| `db_proj_flowchart.mmd` | Relationship-set flowchart for menu items, sales, and employees |
+| `db_proj_inventory_flowchart.mmd` | Relationship-set flowchart for inventory counts and stock items |
+| `rel_schema.mmd` | Smaller relationship example |
+
+### Preview and export diagrams
+
+1. Install the **Mermaid Chart** or **Markdown Preview Mermaid Support** extension in Visual Studio Code.
+2. Open a `.mmd` file from the `diagrams/` folder.
+3. Open the VS Code command palette with `Ctrl+Shift+P` and run `Markdown: Open Preview` or use the extension's diagram preview command.
+4. Use the Mermaid rendering or VS Code export tools to save the preview as SVG or PNG for use in the paper.
+
+Mermaid diagrams can also be embedded directly in a Markdown file with a fenced `mermaid` block:
+
+```mermaid
+erDiagram
+    Employees ||--o{ Sales : records
+```
+
+GitHub and some Markdown editors render this syntax directly. Alternatively, open a `.mmd` file or paste its contents into the Mermaid Live Editor at [mermaid.live](https://mermaid.live/) and export the resulting diagram.
+
+When changing a diagram, edit the relevant `.mmd` file rather than the exported image. This keeps the source text reusable and makes relationship changes easier to maintain.

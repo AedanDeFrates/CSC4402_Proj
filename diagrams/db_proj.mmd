@@ -1,0 +1,57 @@
+%%{init: {'layout': 'elk', 'theme': 'neutral', 'er': {'layoutDirection': 'TB', 'diagramPadding': 10, 'entityPadding': 10, 'fontSize': 12}}}%%
+erDiagram
+    Employees ||--o{ Sales : records
+    Employees ||--o{ Inventory_Counts : performs
+    Menu_Items ||--o{ Sale_Menu_Items : tracked_in
+    Menu_Items ||--o{ Menu_Item_Ingredients : includes
+    Stock_Items ||--o{ Inventory_Counts : tracked_in
+    Stock_Items ||--o{ Menu_Item_Ingredients : comprises
+    Sales ||--o{ Sale_Menu_Items : contains
+    
+    Employees {
+        int employee_id PK
+        varchar employee_role
+        varchar employee_name
+        varchar passcode
+    }
+    Sales {
+        int sale_id PK
+        varchar sale_name
+        datetime sale_time
+        int employee_id FK
+        tinyint is_comp
+    }
+    Menu_Items {
+        int menu_id PK
+        varchar drink_name
+        varchar drink_type
+        float price
+    }
+    Stock_Items {
+        int stock_id PK
+        varchar stock_name
+        varchar item_type
+        int bottle_count
+        float bottle_size_oz
+        float serving_size
+    }
+    Inventory_Counts {
+        int count_id PK
+        int stock_id FK
+        int employee_id FK
+        date count_date
+        varchar count_type
+        int bottle_count
+        float open_bottle_oz
+    }
+    Menu_Item_Ingredients {
+        int menu_id PK,FK
+        int stock_id PK,FK
+    }
+    Sale_Menu_Items {
+        int line_id PK
+        int sale_id FK
+        int menu_id FK
+        int alcohol_stock_id FK
+        int quantity
+    }

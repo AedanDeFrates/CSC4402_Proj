@@ -1,0 +1,17 @@
+%%{init: {'layout': 'dagre', 'theme': 'neutral', 'flowchart': {'nodeSpacing': 10, 'rankSpacing': 10, 'diagramPadding': 0}}}%%
+flowchart LR
+    Employees["Employees"]
+    Inventory_Counts["Inventory_Counts"]
+    Stock_Items["Stock_Items"]
+    Menu_Item_Ingredients["Menu_Item_Ingredients"]
+
+    Performs{performs}
+    Tracked_In_Stock{tracked_in}
+    Comprises{comprises}
+
+    Employees ---|1| Performs
+    Performs ---|0..N| Inventory_Counts
+    Stock_Items ---|1| Tracked_In_Stock
+    Tracked_In_Stock ---|0..N| Inventory_Counts
+    Stock_Items ---|1| Comprises
+    Comprises ---|0..N| Menu_Item_Ingredients
